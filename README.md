@@ -52,7 +52,7 @@ Need **both** Media generation and Coding Agent MCPs on the same machine? See [`
 npm test
 ```
 
-### 3. Choose Your Integration Example
+### ※ Option: Choose Your Integration Example
 - **Pattern A (Media Stack — `gflow-cli` + `flow-music-mcp`)**: [`examples/google-flow-media-stack/`](./examples/google-flow-media-stack/)
 - **Pattern B1 (Coding Agent — Paseo `/mcp`)**: [`examples/paseo-agent-mcp/`](./examples/paseo-agent-mcp/)
 - **Pattern B2 (Coding Agent — T3 Code `/mcp`)**: [`examples/t3code-mcp/`](./examples/t3code-mcp/)

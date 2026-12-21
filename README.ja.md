@@ -47,7 +47,7 @@
 npm test
 ```
 
-### 2. 接続例（`examples/`）から選ぶ
+### ※ Option: 構成例を選ぶ（`examples/`）
 - **Pattern A（メディア生成スタック）**: [`examples/google-flow-media-stack/`](./examples/google-flow-media-stack/)
 - **Pattern B1（Paseo エージェント MCP）**: [`examples/paseo-agent-mcp/`](./examples/paseo-agent-mcp/)
 - **Pattern B2（T3 Code MCP）**: [`examples/t3code-mcp/`](./examples/t3code-mcp/)
