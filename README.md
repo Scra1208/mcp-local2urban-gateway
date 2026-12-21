@@ -1,4 +1,4 @@
-# mcp-local2urban-gateway
+# <img src="./docs/icon.png" alt="mcp-local2urban-gateway icon" width="44" align="absmiddle" /> mcp-local2urban-gateway
 
 **Zero-dependency OAuth 2.1 Gateway & Multi-Server MCP Aggregator** for exposing local MCP servers (both **multi-stdio stacks** and **direct HTTP coding-agent MCPs**) safely to remote cloud AI clients (Gemini App, Claude, etc.) via Tailscale Funnel or a reverse proxy.
 

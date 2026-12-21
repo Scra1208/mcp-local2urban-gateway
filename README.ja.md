@@ -1,4 +1,4 @@
-# mcp-local2urban-gateway
+# <img src="./docs/icon.png" alt="mcp-local2urban-gateway icon" width="44" align="absmiddle" /> mcp-local2urban-gateway
 
 ローカルで稼働する MCP サーバー（**複数 stdio サーバーの集約** と **既存 HTTP MCP コーディングエージェントの直接プロキシ** の両方）を、Tailscale Funnel やリバースプロキシ経由で外部のクラウド AI クライアント（Gemini App / Claude 等）へ安全に公開するための **ゼロ依存 OAuth 2.1 ゲートウェイ＆アグリゲータ** です。
 
