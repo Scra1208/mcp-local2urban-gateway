@@ -387,7 +387,7 @@ class StdioMcpBackend {
       {
         protocolVersion: "2024-11-05",
         capabilities: {},
-        clientInfo: { name: "mcp-local2Urban-gateway", version: PKG_VERSION },
+        clientInfo: { name: "mcp-local2urban-gateway", version: PKG_VERSION },
       },
       30000
     );
@@ -470,7 +470,7 @@ function truncateToolResult(result, maxBytes, overflowDir, toolName, overflowOpt
   const tailStart = utf8CutStart(buf, Math.max(headEnd, buf.length - tailLimit));
   const head = buf.subarray(0, headEnd).toString("utf8");
   const tail = buf.subarray(tailStart).toString("utf8");
-  const note = `\n\n... [TRUNCATED by mcp-local2Urban-gateway: original ${byteLen} bytes > limit ${maxBytes} bytes${
+  const note = `\n\n... [TRUNCATED by mcp-local2urban-gateway: original ${byteLen} bytes > limit ${maxBytes} bytes${
     savedPath ? `; full output saved at ${savedPath}` : ""
   }] ...\n\n`;
 
@@ -1033,7 +1033,7 @@ function createAggregatorServer(options = {}) {
             resources: { subscribe: false, listChanged: false },
           },
           serverInfo: {
-            name: "mcp-local2Urban-gateway",
+            name: "mcp-local2urban-gateway",
             version: PKG_VERSION,
           },
         },

@@ -1,6 +1,6 @@
 # Integration Examples
 
-`mcp-local2Urban-gateway` core is 100% vendor-neutral and zero-dependency. This directory provides ready-to-adapt configurations for real-world MCP stacks—individually or **running side-by-side simultaneously**.
+`mcp-local2urban-gateway` core is 100% vendor-neutral and zero-dependency. This directory provides ready-to-adapt configurations for real-world MCP stacks—individually or **running side-by-side simultaneously**.
 
 | Example | Pattern | Upstream MCPs | Proxy Port | Proxy-Layer Truncation |
 | :--- | :--- | :--- | :---: | :---: |

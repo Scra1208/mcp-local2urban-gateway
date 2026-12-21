@@ -6,9 +6,9 @@ Wants=network-online.target
 [Service]
 Type=simple
 User=YOUR_LINUX_USER
-WorkingDirectory=/opt/mcp-local2Urban-gateway
-EnvironmentFile=/opt/mcp-local2Urban-gateway/paseo-proxy.env
-ExecStart=/usr/bin/node /opt/mcp-local2Urban-gateway/bin/mcp-gateway.js proxy
+WorkingDirectory=/opt/mcp-local2urban-gateway
+EnvironmentFile=/opt/mcp-local2urban-gateway/paseo-proxy.env
+ExecStart=/usr/bin/node /opt/mcp-local2urban-gateway/bin/mcp-gateway.js proxy
 Restart=always
 RestartSec=3
 UMask=0077

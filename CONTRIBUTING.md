@@ -1,4 +1,4 @@
-# Contributing to mcp-local2Urban-gateway
+# Contributing to mcp-local2urban-gateway
 
 ## Core Design Principles
 

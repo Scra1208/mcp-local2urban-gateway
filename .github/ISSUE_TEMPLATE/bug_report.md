@@ -1,6 +1,6 @@
 ---
 name: Bug Report
-about: Report a bug in mcp-local2Urban-gateway core (OAuth proxy, aggregator, or bridge)
+about: Report a bug in mcp-local2urban-gateway core (OAuth proxy, aggregator, or bridge)
 title: "[Bug] "
 labels: bug
 ---

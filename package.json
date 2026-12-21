@@ -6,11 +6,11 @@
   "author": "Scra1208",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Scra1208/mcp-local2Urban-gateway.git"
+    "url": "https://github.com/Scra1208/mcp-local2urban-gateway.git"
   },
-  "homepage": "https://github.com/Scra1208/mcp-local2Urban-gateway#readme",
+  "homepage": "https://github.com/Scra1208/mcp-local2urban-gateway#readme",
   "bugs": {
-    "url": "https://github.com/Scra1208/mcp-local2Urban-gateway/issues"
+    "url": "https://github.com/Scra1208/mcp-local2urban-gateway/issues"
   },
   "engines": {
     "node": ">=18.17.0"

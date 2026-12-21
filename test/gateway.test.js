@@ -74,7 +74,7 @@ function extractCookieValue(setCookieHeaders, name) {
   return "";
 }
 
-test("mcp-local2Urban-gateway full E2E & security regression suite", async (t) => {
+test("mcp-local2urban-gateway full E2E & security regression suite", async (t) => {
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "mcp-gw-test-"));
   const outDir = path.join(tmpDir, "outputs");
   const overflowDir = path.join(tmpDir, "overflow");
@@ -459,7 +459,7 @@ test("mcp-local2Urban-gateway full E2E & security regression suite", async (t) =
       }),
     });
     const bigText = bigCall.json.result.content[0].text;
-    assert.match(bigText, /TRUNCATED by mcp-local2Urban-gateway/);
+    assert.match(bigText, /TRUNCATED by mcp-local2urban-gateway/);
     const overflowFiles = fs.readdirSync(overflowDir);
     assert.equal(overflowFiles.length, 1);
   });

@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `mcp-local2Urban-gateway` are documented in this file.
+All notable changes to `mcp-local2urban-gateway` are documented in this file.
 
 ## [0.4.3] - 2026-12-21
 ### Security & Robustness

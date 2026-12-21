@@ -8,11 +8,11 @@ const { createOAuthProxyServer, StateStore } = require("../src/oauth-proxy");
 const { startBridge } = require("../src/stdio-bridge");
 
 function printUsage() {
-  console.log(`mcp-local2Urban-gateway — Zero-dependency OAuth 2.1 Gateway & Multi-Server MCP Aggregator
+  console.log(`mcp-local2urban-gateway — Zero-dependency OAuth 2.1 Gateway & Multi-Server MCP Aggregator
 
 Usage:
-  mcp-local2Urban-gateway aggregator [--config ./config.json] [--host 127.0.0.1] [--port 6768] [--secret-file ./.proxy-secret]
-  mcp-local2Urban-gateway proxy      [--host 127.0.0.1] [--port 6790]
+  mcp-local2urban-gateway aggregator [--config ./config.json] [--host 127.0.0.1] [--port 6768] [--secret-file ./.proxy-secret]
+  mcp-local2urban-gateway proxy      [--host 127.0.0.1] [--port 6790]
                                [--upstream-host 127.0.0.1] [--upstream-port 6768] [--upstream-path /mcp/remote]
                                [--public-url https://...] [--public-path /mcp] [--password-file ./.password]
                                [--state-file ./oauth_state.json] [--secret-file ./.proxy-secret]
@@ -20,10 +20,10 @@ Usage:
                                [--max-text-bytes 65536] [--head-bytes 8192] [--tail-bytes 40960]
                                [--overflow-dir ./overflow] [--overflow-max-files 50] [--overflow-max-bytes 104857600]
                                [--sse-grace-ms 1200] [--timeout 300] [--allow-dcr] [--trust-proxy-headers] [--no-keepalive]
-  mcp-local2Urban-gateway bridge     [--url http://127.0.0.1:6768/mcp/local]
-  mcp-local2Urban-gateway client add    --name "Gemini App" --redirect-uri "https://..." [--state-file ./oauth_state.json]
-  mcp-local2Urban-gateway client list   [--state-file ./oauth_state.json]
-  mcp-local2Urban-gateway client remove --id <client_id> [--state-file ./oauth_state.json]
+  mcp-local2urban-gateway bridge     [--url http://127.0.0.1:6768/mcp/local]
+  mcp-local2urban-gateway client add    --name "example" --redirect-uri "https://..." [--state-file ./oauth_state.json]
+  mcp-local2urban-gateway client list   [--state-file ./oauth_state.json]
+  mcp-local2urban-gateway client remove --id <client_id> [--state-file ./oauth_state.json]
 `);
 }
 
@@ -102,7 +102,7 @@ async function main() {
       strict: false,
     });
     if (values.password) {
-      console.warn("[mcp-local2Urban-gateway] Warning: passing --password via CLI exposes it in process listings; prefer MCP_GW_PASSWORD or --password-file.");
+      console.warn("[mcp-local2urban-gateway] Warning: passing --password via CLI exposes it in process listings; prefer MCP_GW_PASSWORD or --password-file.");
     }
     const proxy = createOAuthProxyServer({
       host: values.host,
@@ -210,6 +210,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error(`[mcp-local2Urban-gateway] Fatal: ${err.message}`);
+  console.error(`[mcp-local2urban-gateway] Fatal: ${err.message}`);
   process.exit(1);
 });

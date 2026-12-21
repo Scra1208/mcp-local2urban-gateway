@@ -2,7 +2,7 @@
 
 ## Scope & Intended Deployment Model
 
-`mcp-local2Urban-gateway` is designed for **single-user, self-hosted personal environments** fronted by an HTTPS terminating tunnel such as **Tailscale Funnel** (bound to `127.0.0.1` locally). It is **not** intended as a multi-tenant public SaaS identity provider.
+`mcp-local2urban-gateway` is designed for **single-user, self-hosted personal environments** fronted by an HTTPS terminating tunnel such as **Tailscale Funnel** (bound to `127.0.0.1` locally). It is **not** intended as a multi-tenant public SaaS identity provider.
 
 ## Built-In Hardening Controls
 
@@ -20,7 +20,7 @@
 ## Operational Recommendations
 
 1. Use a high-entropy random password (at least 24 characters) via `MCP_GW_PASSWORD` or `--password-file` (`0600`) rather than `--password` CLI arguments.
-2. Keep `MCP_GW_ALLOW_DCR=false` and pre-register only known client redirect URIs via `mcp-local2Urban-gateway client add`.
+2. Keep `MCP_GW_ALLOW_DCR=false` and pre-register only known client redirect URIs via `mcp-local2urban-gateway client add`.
 3. Never bind either the aggregator or the OAuth proxy to `0.0.0.0`.
 4. Add interactive login or destructive tools (e.g., `music_login`) to `guard.remoteDenyTools`, and keep `guard.remoteAllowResources: false` unless needed.
 5. When enabling `outputMirror`, configure `outputMirror.allowedSourceDirs` so only files inside expected backend output directories can be mirrored.
@@ -28,8 +28,8 @@
 
 ## Known Security Limitations
 
-- **Refresh token family revocation**: Refresh tokens rotate on every use and preserve RFC 8707 `resource` binding, but reuse of an already-rotated token does not automatically revoke active sibling tokens. Use `mcp-local2Urban-gateway client remove --id <client_id>` to revoke all tokens for a client.
+- **Refresh token family revocation**: Refresh tokens rotate on every use and preserve RFC 8707 `resource` binding, but reuse of an already-rotated token does not automatically revoke active sibling tokens. Use `mcp-local2urban-gateway client remove --id <client_id>` to revoke all tokens for a client.
 
 ## Reporting a Vulnerability
 
-Please report security issues privately via [GitHub Security Advisories](https://github.com/Scra1208/mcp-local2Urban-gateway/security/advisories/new) rather than opening a public issue.
+Please report security issues privately via [GitHub Security Advisories](https://github.com/Scra1208/mcp-local2urban-gateway/security/advisories/new) rather than opening a public issue.

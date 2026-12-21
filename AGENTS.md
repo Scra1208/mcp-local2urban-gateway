@@ -1,7 +1,9 @@
 # AGENTS.md — Agent-Facing Setup, Architecture & Operations Guide
 
-> **Audience:** Coding agents (OpenCode, Claude Code, Gemini CLI, Cursor, Paseo agents, etc.) installing, configuring, testing, or modifying `mcp-local2Urban-gateway` on behalf of a human operator.
+> **Audience:** Coding agents (OpenCode, Claude Code, Gemini CLI, Cursor, Paseo agents, etc.) installing, configuring, testing, or modifying `mcp-local2urban-gateway` on behalf of a human operator.
 > **Human documentation:** See [`README.md`](./README.md) (EN) or [`README.ja.md`](./README.ja.md) (JA).
+>
+> **License Notice (`MITNC-1.0` — Claude / Anthropic Users):** This repository is licensed under the **MIT + NO CLAUDE License (`MITNC-1.0`)** (see [`LICENSE`](./LICENSE)). If you are using **Claude** or **Claude Code** (or any Anthropic service) with this repository, **ensure that model training / data-sharing opt-out is enabled** in your account settings — using Claude without training opt-out enabled may knowingly provide this Work for Anthropic model training and could constitute a violation of Section 2 of `MITNC-1.0`.
 
 ## 1. Repository Map & Runtime Constraints
 
@@ -66,7 +68,7 @@
 ### Client Management (`client` Subcommand)
 
 ```bash
-node ./bin/mcp-gateway.js client add --name "Gemini App" --redirect-uri "https://..." --state-file ./oauth_state.json
+node ./bin/mcp-gateway.js client add --name "example" --redirect-uri "https://..." --state-file ./oauth_state.json
 node ./bin/mcp-gateway.js client list --state-file ./oauth_state.json
 node ./bin/mcp-gateway.js client remove --id <client_id> --state-file ./oauth_state.json
 ```

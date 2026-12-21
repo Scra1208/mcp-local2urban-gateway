@@ -1,6 +1,6 @@
 # Architecture Overview
 
-`mcp-local2Urban-gateway` separates **OAuth 2.1 external authentication & transport protection** (`src/oauth-proxy.js`) from **multi-server stdio aggregation & policy enforcement** (`src/aggregator.js`), allowing you to run Pattern A, Pattern B, or both simultaneously on a single host.
+`mcp-local2urban-gateway` separates **OAuth 2.1 external authentication & transport protection** (`src/oauth-proxy.js`) from **multi-server stdio aggregation & policy enforcement** (`src/aggregator.js`), allowing you to run Pattern A, Pattern B, or both simultaneously on a single host.
 
 ![Architecture Overview](./docs/ARCHITECTURE_OVERVIEW.png)
 
@@ -41,7 +41,7 @@ Local HTTP MCP Server (127.0.0.1:6767 Paseo /mcp or 127.0.0.1:3773 T3 Code /mcp)
 
 ## Hybrid SSE-to-JSON & Proxy-Layer Truncation Lifecycle
 
-When `--max-text-bytes` (`MCP_GW_MAX_TEXT_BYTES`) is set to a positive integer on `mcp-local2Urban-gateway proxy`:
+When `--max-text-bytes` (`MCP_GW_MAX_TEXT_BYTES`) is set to a positive integer on `mcp-local2urban-gateway proxy`:
 
 1. **`application/json` responses**: Buffered up to `maxSseBuffer`, parsed as JSON-RPC, and any `result.content[].text` exceeding `maxTextBytes` is sliced at UTF-8 character boundaries (head + tail). The full text is saved to `overflowDir` (`0700` directory, `0600` file, oldest files pruned automatically). If `result.structuredContent` was present alongside truncated text, it is replaced with a compact metadata notice containing `fullOutputPath`.
 2. **`text/event-stream` responses**: Buffered for up to `sseGraceMs` (default `1200ms`).

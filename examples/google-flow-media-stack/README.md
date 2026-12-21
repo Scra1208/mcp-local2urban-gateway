@@ -1,6 +1,6 @@
 # Example Recipe: Unified Media MCP Stack (`gflow-cli` + `flow-music-mcp`)
 
-This recipe shows how to combine two popular local stdio MCP servers behind `mcp-local2Urban-gateway`:
+This recipe shows how to combine two popular local stdio MCP servers behind `mcp-local2urban-gateway`:
 
 1. **[`gflow-cli`](https://github.com/ffroliva/gflow-cli)** — Video & image generation MCP server
 2. **[`flow-music-mcp`](https://github.com/ByteLandTechnology/flow-music-mcp)** — Music generation & stem-splitting MCP server
@@ -8,7 +8,7 @@ This recipe shows how to combine two popular local stdio MCP servers behind `mcp
 With this setup:
 - **Local agents** (OpenCode, Cursor, Claude Code) call both servers via `http://127.0.0.1:6768/mcp/local`
 - **Remote cloud AI clients** (e.g., Gemini App on mobile) call the exact same combined toolset over HTTPS via `https://<your-node>.<your-tailnet>.ts.net/mcp` protected by OAuth 2.1 + PKCE
-- Generated files are automatically routed to a unified output folder (such as a synced Google Drive directory) using `argDefaults` and `outputMirror` — **with zero vendor-specific code inside `mcp-local2Urban-gateway` core**.
+- Generated files are automatically routed to a unified output folder (such as a synced Google Drive directory) using `argDefaults` and `outputMirror` — **with zero vendor-specific code inside `mcp-local2urban-gateway` core**.
 
 > **Important Disclaimer & Upstream Support Boundary**
 > - `gflow-cli` and `flow-music-mcp` are independent third-party open-source projects.

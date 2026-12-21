@@ -1327,7 +1327,7 @@ function createOAuthProxyServer(options = {}) {
     if (req.method === "GET" && pathname === "/health") {
       sendJson(res, 200, {
         ok: true,
-        service: "mcp-local2Urban-gateway-oauth-proxy",
+        service: "mcp-local2urban-gateway-oauth-proxy",
         truncationEnabled: maxTextBytes > 0,
         ...(maxTextBytes > 0 ? { maxTextBytes } : {}),
       });

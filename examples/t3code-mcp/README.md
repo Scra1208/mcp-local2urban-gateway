@@ -1,8 +1,8 @@
 # Example (Pattern B2): T3 Code HTTP MCP over OAuth 2.1 + Tailscale Funnel
 
-This example exposes [T3 Code's HTTP MCP endpoint](https://github.com/pingdotgg/t3code/issues/345) (`/mcp`) to remote cloud AI clients through `mcp-local2Urban-gateway proxy`.
+This example exposes [T3 Code's HTTP MCP endpoint](https://github.com/pingdotgg/t3code/issues/345) (`/mcp`) to remote cloud AI clients through `mcp-local2urban-gateway proxy`.
 
-## Why Proxy T3 Code Through `mcp-local2Urban-gateway`?
+## Why Proxy T3 Code Through `mcp-local2urban-gateway`?
 
 - **OAuth 2.1 + PKCE (S256)** in front of a local-only T3 Code HTTP MCP endpoint.
 - **Read-Only-First Defense in Depth**: Start T3 Code with read-only / scoped MCP permissions (and keep automation policies such as `webhookTasks: false` unless explicitly needed) before escalating write capabilities.
@@ -19,7 +19,7 @@ This example exposes [T3 Code's HTTP MCP endpoint](https://github.com/pingdotgg/
 3. **Pre-register your OAuth client**:
    ```bash
    node ./bin/mcp-gateway.js client add \
-     --name "Gemini App (T3 Code)" \
+     --name "example" \
      --redirect-uri "https://your-client.example/oauth/callback" \
      --state-file ./t3code_oauth_state.json
    ```

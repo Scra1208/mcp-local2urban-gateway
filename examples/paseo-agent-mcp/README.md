@@ -1,8 +1,8 @@
 # Example (Pattern B1): Paseo External MCP over OAuth 2.1 + Tailscale Funnel
 
-This example exposes [Paseo's External HTTP MCP server](https://github.com/getpaseo/paseo/blob/main/public-docs/mcp.md) (`/mcp`) to remote cloud AI clients (such as Gemini App or Claude) through `mcp-local2Urban-gateway proxy`.
+This example exposes [Paseo's External HTTP MCP server](https://github.com/getpaseo/paseo/blob/main/public-docs/mcp.md) (`/mcp`) to remote cloud AI clients (such as Gemini App or Claude) through `mcp-local2urban-gateway proxy`.
 
-Because Paseo already speaks Streamable HTTP MCP natively, you **do not need the stdio aggregator**. Instead, `mcp-local2Urban-gateway proxy` sits directly in front of Paseo to provide:
+Because Paseo already speaks Streamable HTTP MCP natively, you **do not need the stdio aggregator**. Instead, `mcp-local2urban-gateway proxy` sits directly in front of Paseo to provide:
 
 1. **OAuth 2.1 + PKCE (S256)** with pre-registered clients (DCR disabled by default) and CSRF-protected password approval.
 2. **Upstream Bearer Token Injection** (`--upstream-bearer-file`) so Paseo's per-app token never leaves `127.0.0.1`.
@@ -24,7 +24,7 @@ Because Paseo already speaks Streamable HTTP MCP natively, you **do not need the
 4. **Pre-register your OAuth client** (isolated state file for Paseo):
    ```bash
    node ./bin/mcp-gateway.js client add \
-     --name "Gemini App (Paseo)" \
+     --name "example" \
      --redirect-uri "https://your-client.example/oauth/callback" \
      --state-file ./paseo_oauth_state.json
    ```
