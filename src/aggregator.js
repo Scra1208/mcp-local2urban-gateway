@@ -535,7 +535,7 @@ function applyOutputMirror(backendKey, backendCfg, result, cfg) {
     return { result, mirrored: [] };
   }
   const serialized = JSON.stringify(result);
-  const unescaped = serialized.replace(/\\\\/g, "\\");
+  const unescaped = serialized.replace(/\\+/g, "\\");
   const winRe =
     /[A-Za-z]:\\(?:[^\\/:*?"<>|\r\n]+\\)*[^\\/:*?"<>|\r\n]+\.(?:wav|mp3|m4a|flac|ogg|aac|mp4|webm|mov|png|jpg|jpeg|webp|pdf|svg)/gi;
   const posixRe =
@@ -556,11 +556,22 @@ function applyOutputMirror(backendKey, backendCfg, result, cfg) {
 
   const normPath = (p) => {
     const abs = path.resolve(p);
-    let real = abs;
-    try {
-      real = fs.realpathSync(abs);
-    } catch {}
-    return process.platform === "win32" ? real.toLowerCase() : real;
+    let cur = abs;
+    const tail = [];
+    while (true) {
+      try {
+        const real = fs.realpathSync(cur);
+        const joined = tail.length ? path.join(real, ...tail.reverse()) : real;
+        return process.platform === "win32" ? joined.toLowerCase() : joined;
+      } catch {
+        const parent = path.dirname(cur);
+        if (parent === cur) {
+          return process.platform === "win32" ? abs.toLowerCase() : abs;
+        }
+        tail.push(path.basename(cur));
+        cur = parent;
+      }
+    }
   };
   const isInsideDir = (fileNorm, dirNorm) => {
     const prefix = dirNorm.endsWith(path.sep) ? dirNorm : dirNorm + path.sep;
