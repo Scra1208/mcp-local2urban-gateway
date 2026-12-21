@@ -1,0 +1,56 @@
+{
+  "name": "mcp-local2urban-gateway",
+  "version": "0.4.3",
+  "description": "Zero-dependency OAuth 2.1 + PKCE gateway, hybrid SSE-to-JSON UTF-8 truncating reverse proxy, and dual-endpoint multi-server stdio aggregator for self-hosted local MCP servers.",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": "Scra1208",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Scra1208/mcp-local2Urban-gateway.git"
+  },
+  "homepage": "https://github.com/Scra1208/mcp-local2Urban-gateway#readme",
+  "bugs": {
+    "url": "https://github.com/Scra1208/mcp-local2Urban-gateway/issues"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "docs/",
+    "README.md",
+    "README.ja.md",
+    "AGENTS.md",
+    "ARCHITECTURE.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    ".env.example",
+    "config.example.json"
+  ],
+  "bin": {
+    "mcp-local2urban-gateway": "./bin/mcp-gateway.js"
+  },
+  "scripts": {
+    "start:aggregator": "node ./bin/mcp-gateway.js aggregator",
+    "start:proxy": "node ./bin/mcp-gateway.js proxy",
+    "start:bridge": "node ./bin/mcp-gateway.js bridge",
+    "test": "node --test ./test/gateway.test.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "oauth2",
+    "oauth-2.1",
+    "pkce",
+    "tailscale",
+    "aggregator",
+    "gateway",
+    "streamable-http",
+    "sse",
+    "self-hosted"
+  ]
+}

@@ -1,0 +1,19 @@
+[Unit]
+Description=Dedicated Secondary Tailscale Daemon for MCP Gateway (userspace-networking)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/mkdir -p /var/lib/tailscale-mcp /run/tailscale-mcp
+ExecStart=/usr/sbin/tailscaled \
+  --tun=userspace-networking \
+  --statedir=/var/lib/tailscale-mcp \
+  --state=/var/lib/tailscale-mcp/tailscaled.state \
+  --socket=/run/tailscale-mcp/tailscaled.sock \
+  --port=0
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

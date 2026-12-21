@@ -1,0 +1,17 @@
+[Unit]
+Description=MCP Local Gateway OAuth 2.1 Proxy (T3 Code MCP)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_LINUX_USER
+WorkingDirectory=/opt/mcp-local2Urban-gateway
+EnvironmentFile=/opt/mcp-local2Urban-gateway/t3code-proxy.env
+ExecStart=/usr/bin/node /opt/mcp-local2Urban-gateway/bin/mcp-gateway.js proxy
+Restart=always
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

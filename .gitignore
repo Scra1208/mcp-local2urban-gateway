@@ -1,0 +1,20 @@
+# Secrets & runtime state
+.env
+*.env
+!*.env.example
+.proxy-secret
+.upstream-bearer
+.paseo-bearer
+.t3code-bearer
+.password
+*oauth_state*.json
+usage.jsonl
+overflow/
+outputs/
+flow-music-data/
+config.json
+!config.example.json
+node_modules/
+.DS_Store
+Thumbs.db
+*.tmp

@@ -1,0 +1,52 @@
+{
+  "listen": {
+    "host": "127.0.0.1",
+    "port": 6768
+  },
+  "output": {
+    "defaultDir": "/path/to/synced-outputs",
+    "overflowDir": "./overflow"
+  },
+  "guard": {
+    "enabled": false,
+    "remoteKillSwitch": false,
+    "remoteDenyTools": [
+      "music_login"
+    ],
+    "argCaps": {
+      "gflow": {
+        "max_credits": 20
+      }
+    }
+  },
+  "limits": {
+    "remoteMaxOutputBytes": 65536,
+    "localMaxOutputBytes": 262144,
+    "requestTimeoutMs": 300000
+  },
+  "backends": {
+    "gflow": {
+      "command": "gflow",
+      "args": ["mcp", "run"],
+      "env": {
+        "PYTHONUTF8": "1"
+      },
+      "argDefaults": {
+        "enabled": true,
+        "subdir": "gflow"
+      }
+    },
+    "flowMusic": {
+      "command": "flow-music-mcp",
+      "args": ["serve"],
+      "env": {
+        "FLOW_MUSIC_MCP_CHROME": "/path/to/chrome-or-brave",
+        "FLOW_MUSIC_MCP_HOME": "./flow-music-data"
+      },
+      "outputMirror": {
+        "enabled": true,
+        "subdir": "flow-music"
+      }
+    }
+  }
+}

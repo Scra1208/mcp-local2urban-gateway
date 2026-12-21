@@ -1,0 +1,36 @@
+{
+  "listen": {
+    "host": "127.0.0.1",
+    "port": 6768
+  },
+  "output": {
+    "defaultDir": "./outputs",
+    "overflowDir": "./overflow"
+  },
+  "guard": {
+    "enabled": false,
+    "remoteKillSwitch": false,
+    "remoteDenyTools": [],
+    "argCaps": {}
+  },
+  "limits": {
+    "remoteMaxOutputBytes": 65536,
+    "localMaxOutputBytes": 262144,
+    "requestTimeoutMs": 300000
+  },
+  "backends": {
+    "demo": {
+      "command": "node",
+      "args": ["./test/mock-mcp-server.js"],
+      "env": {},
+      "argDefaults": {
+        "enabled": false,
+        "subdir": "demo"
+      },
+      "outputMirror": {
+        "enabled": false,
+        "subdir": "demo"
+      }
+    }
+  }
+}

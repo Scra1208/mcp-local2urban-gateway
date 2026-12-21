@@ -1,0 +1,17 @@
+[Unit]
+Description=MCP Local Gateway OAuth 2.1 Reverse Proxy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_LINUX_USER
+UMask=0077
+WorkingDirectory=/path/to/mcp-local2Urban-gateway
+EnvironmentFile=/path/to/mcp-local2Urban-gateway/proxy.env
+ExecStart=/usr/bin/node /path/to/mcp-local2Urban-gateway/bin/mcp-gateway.js proxy
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
